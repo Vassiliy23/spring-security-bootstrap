@@ -4,8 +4,12 @@
     <title>Spring Security Example</title>
 </head>
 <body>
-<h1>User, welcome spring boot security page!</h1>
-
-
+<<h1>User page</h1>
+<p th:text="${user.username}"></p>
+<p th:text="${user.name + ' ' + user.surname}"></p>
+<p th:text="${user.department + ', ' + user.salary}"></p>
+<form th:action="@{/logout}" method="post">
+    <input type="submit" value="Logout"/>
+</form>
 </body>
 </html>

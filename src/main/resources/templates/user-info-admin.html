@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+      xmlns:form="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+<h2>User Info</h2>
+<form th:action="@{/admin/saveUser}" th:object="${user}" method="post">
+
+    <input type="hidden" th:field="*{id}"/>
+    Name <input type="text" th:field="*{name}"/>
+    <br><br>
+    Surname <input type="text" th:field="*{surname}"/>
+    <br><br>
+    Department <input type="text" th:field="*{department}"/>
+    <br><br>
+    Salary <input type="text" th:field="*{salary}"/>
+    <br><br>
+    <p th:if="${error}" th:text="${error}"></p>
+    Username <input type="text" th:field="*{username}"/>
+    <br><br>
+    Password <input type="password" th:field="*{password}"/>
+    <br><br>
+    <label th:each="role : ${allRoles}">
+        <input type="checkbox" name="roleIds" th:value="${role.id}"
+               th:checked="${user.roles.![id].contains(role.id)}"/>
+        <span th:text="${role.name}"></span>
+    </label>
+    <br><br>
+    <input type="submit" value="OK">
+
+</form>
+<form th:action="@{/logout}" method="post">
+    <input type="submit" value="Logout"/>
+</form>
+</body>
+</html>
