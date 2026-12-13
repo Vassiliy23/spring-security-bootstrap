@@ -1,39 +1,84 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
-      xmlns:form="http://www.w3.org/1999/xhtml">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title></title>
+    <title>Admin panel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
 </head>
-<body>
-<h2>User Info</h2>
-<form th:action="@{/admin/saveUser}" th:object="${user}" method="post">
+<body class="bg-light">
 
-    <input type="hidden" th:field="*{id}"/>
-    Name <input type="text" th:field="*{name}"/>
-    <br><br>
-    Surname <input type="text" th:field="*{surname}"/>
-    <br><br>
-    Department <input type="text" th:field="*{department}"/>
-    <br><br>
-    Salary <input type="text" th:field="*{salary}"/>
-    <br><br>
-    <p th:if="${error}" th:text="${error}"></p>
-    Username <input type="text" th:field="*{username}"/>
-    <br><br>
-    Password <input type="password" th:field="*{password}"/>
-    <br><br>
-    <label th:each="role : ${allRoles}">
-        <input type="checkbox" name="roleIds" th:value="${role.id}"
-               th:checked="${user.roles.![id].contains(role.id)}"/>
-        <span th:text="${role.name}"></span>
-    </label>
-    <br><br>
-    <input type="submit" value="OK">
+<nav class="navbar navbar-dark bg-dark">
+    <span class="navbar-text text-white">
+        <strong th:text="${currentUser.username}"></strong> with roles:
+        <span th:each="role : ${currentUser.roles}" th:text="${role.name.substring(5)} + ' '"></span>
+    </span>
+    <form th:action="@{/logout}" method="post" class="m-0">
+        <button type="submit" class="btn btn-link text-secondary">Logout</button>
+    </form>
+</nav>
 
-</form>
-<form th:action="@{/logout}" method="post">
-    <input type="submit" value="Logout"/>
-</form>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-2 bg-white min-vh-100 px-0 pt-3">
+            <div class="nav flex-column nav-pills">
+                <a class="nav-link active" th:href="@{/admin}">Admin</a>
+                <a class="nav-link" th:href="@{/user}">User</a>
+            </div>
+        </div>
+        <main class="col-md-10 p-4">
+            <h1 class="mb-4">Admin panel</h1>
+            <ul class="nav nav-tabs">
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin}">Users table</a></li>
+                <li class="nav-item"><a class="nav-link" th:classappend="${user.id == 0} ? 'active'" th:href="@{/admin/addNewUser}">New User</a></li>
+            </ul>
+            <div class="card border-top-0">
+                <div class="card-header">
+                    <h5 class="mb-0" th:text="${user.id == 0} ? 'Add new user' : 'Edit user'"></h5>
+                </div>
+                <div class="card-body">
+                    <form class="col-md-5 mx-auto text-center font-weight-bold"
+                          th:action="@{/admin/saveUser}" th:object="${user}" method="post">
+                        <input type="hidden" th:field="*{id}">
+                        <div class="alert alert-danger" th:if="${error}" th:text="${error}"></div>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input class="form-control" type="text" th:field="*{name}">
+                        </div>
+                        <div class="form-group">
+                            <label>Surname</label>
+                            <input class="form-control" type="text" th:field="*{surname}">
+                        </div>
+                        <div class="form-group">
+                            <label>Department</label>
+                            <input class="form-control" type="text" th:field="*{department}">
+                        </div>
+                        <div class="form-group">
+                            <label>Salary</label>
+                            <input class="form-control" type="number" th:field="*{salary}">
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input class="form-control" type="text" th:field="*{username}">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input class="form-control" type="password" th:field="*{password}">
+                        </div>
+                        <div class="form-group">
+                            <label>Role</label>
+                            <select class="form-control" name="roleIds" multiple size="2" required>
+                                <option th:each="role : ${allRoles}" th:value="${role.id}"
+                                        th:text="${role.name.substring(5)}"
+                                        th:selected="${user.roles.![id].contains(role.id)}"></option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success btn-lg"
+                                th:text="${user.id == 0} ? 'Add new user' : 'Save'"></button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
 </body>
 </html>

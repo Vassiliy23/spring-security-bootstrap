@@ -1,5 +1,6 @@
 package ru.kata.spring.boot_security.demo.controller;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -22,12 +23,17 @@ public class AdminController {
         this.roleRepository = roleRepository;
     }
 
+    @ModelAttribute("currentUser")
+    public User currentUser(@AuthenticationPrincipal User principal) {
+        return principal;
+    }
+
     @GetMapping
-    public String showAllUsers(Model model) {
+    public String showAllUsers(@AuthenticationPrincipal User currentUser, Model model) {
+        model.addAttribute("currentUser", currentUser);
         model.addAttribute("allUsers", userService.getAllUsers());
         return "all-users-admin";
     }
-
     @GetMapping("/addNewUser")
     public String addNewUser(Model model) {
         model.addAttribute("user", new User());

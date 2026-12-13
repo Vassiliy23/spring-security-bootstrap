@@ -19,8 +19,8 @@ public class UserController {
     }
 
     @GetMapping("/user")
-    public String showUser(@AuthenticationPrincipal User principal, Model model) {
-        model.addAttribute("user", userService.findUserById(principal.getId()));
+    public String userPage(@AuthenticationPrincipal User principal, Model model) {
+        model.addAttribute("currentUser", userService.findUserById(principal.getId()));
         return "user";
     }
 }
